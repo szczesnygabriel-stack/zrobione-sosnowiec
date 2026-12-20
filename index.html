@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZROBIONE! – Autokosmetyka & Mechanika | Sosnowiec</title>
+  <meta name="description" content="Auto detailing, korekta lakieru, pranie tapicerki i mechanika pojazdowa w Sosnowcu, ul. Gabriela Narutowicza. Zadzwoń: 729 932 560.">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta property="og:title" content="ZROBIONE! – Autokosmetyka & Mechanika | Sosnowiec">
+  <meta property="og:description" content="Mechanika i detailing w jednym miejscu. Uczciwa wycena z góry, terminowość, kompleksowa obsługa.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Barlow', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: '#0c0c0d',
+            graphite: '#161618',
+            steel: '#232326',
+            amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Barlow', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Barlow Condensed', Impact, sans-serif; }
+    html { scroll-padding-top: 88px; }
+    /* Hero: tło w stylu karbonu + ciepła poświata, bez zewnętrznych zdjęć */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 10%, rgba(245,158,11,.22), transparent 70%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 8px),
+        #0c0c0d;
+    }
+    .hazard {
+      height: 8px;
+      background: repeating-linear-gradient(-45deg, #f59e0b 0 14px, #0c0c0d 14px 28px);
+    }
+    a:focus-visible, button:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-ink text-zinc-200 antialiased selection:bg-amber-500 selection:text-ink">
+
+  <!-- NAWIGACJA -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-ink/90 backdrop-blur border-b border-steel">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3" aria-label="ZROBIONE! – strona główna">
+        <span class="w-10 h-10 rounded bg-amber-500 text-ink font-display font-extrabold text-2xl flex items-center justify-center">Z!</span>
+        <span class="leading-none">
+          <span class="block font-display font-extrabold text-2xl text-white tracking-wide">ZROBIONE!</span>
+          <span class="block text-[11px] text-amber-400 tracking-wider">Autokosmetyka &amp; Mechanika</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Główna nawigacja">
+        <a href="#uslugi" class="hover:text-amber-400 transition-colors">Usługi</a>
+        <a href="#dlaczego-my" class="hover:text-amber-400 transition-colors">Dlaczego my</a>
+        <a href="#pakiety" class="hover:text-amber-400 transition-colors">Pakiety</a>
+        <a href="#kontakt" class="hover:text-amber-400 transition-colors">Kontakt</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:+48729932560" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-ink font-bold px-4 py-2.5 rounded text-sm transition-colors">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">729 932 560</span>
+          <span class="sm:hidden">Zadzwoń</span>
+        </a>
+        <button id="menu-btn" type="button" class="md:hidden p-2.5 rounded border border-steel hover:border-amber-500 transition-colors" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-steel bg-ink" aria-label="Menu mobilne">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col">
+        <a href="#uslugi" class="mobile-link py-3 border-b border-steel/70 font-medium">Usługi</a>
+        <a href="#dlaczego-my" class="mobile-link py-3 border-b border-steel/70 font-medium">Dlaczego my</a>
+        <a href="#pakiety" class="mobile-link py-3 border-b border-steel/70 font-medium">Pakiety</a>
+        <a href="#kontakt" class="mobile-link py-3 font-medium">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero-bg pt-[72px] border-b border-steel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+        <p class="inline-flex items-center gap-2 text-sm text-amber-400 font-semibold mb-6">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          Sosnowiec, ul. Gabriela Narutowicza
+        </p>
+        <h1 class="font-display font-extrabold text-white uppercase leading-[0.95] tracking-tight text-5xl sm:text-7xl md:text-8xl max-w-4xl">
+          Naprawione. <br>Wypolerowane. <span class="text-amber-500">Zrobione!</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg text-zinc-300 leading-relaxed">
+          Mechanika i detailing w jednym warsztacie. Naprawiamy hamulce, zawieszenie i silnik, a potem przywracamy lakierowi i wnętrzu salonowy wygląd.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <a href="tel:+48729932560" class="inline-flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-400 text-ink font-bold text-lg px-8 py-4 rounded transition-colors">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+            Umów wizytę: 729 932 560
+          </a>
+          <a href="#uslugi" class="inline-flex items-center justify-center gap-2 border border-zinc-600 hover:border-amber-500 hover:text-amber-400 text-white font-semibold text-lg px-8 py-4 rounded transition-colors">
+            Zobacz usługi
+            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+      <div class="hazard" aria-hidden="true"></div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section id="uslugi" class="py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-14">
+          <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight">Dwie usługi. Jeden warsztat.</h2>
+          <p class="mt-4 text-zinc-400 text-lg">Nie musisz jeździć między mechanikiem a detailerem. Zrobimy wszystko podczas jednej wizyty.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Detailing -->
+          <article class="bg-graphite border border-steel rounded-lg p-7 sm:p-9 border-t-4 border-t-amber-500">
+            <div class="flex items-center gap-4 mb-6">
+              <span class="w-14 h-14 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+              </span>
+              <h3 class="font-display font-bold text-white text-3xl leading-none">Autokosmetyka &amp; Detailing</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Mycie detailingowe i dekontaminacja lakieru</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Jedno- i wieloetapowa korekta lakieru (polerowanie)</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Zabezpieczenie lakieru woskami premium i powłokami</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Pranie ekstrakcyjne tapicerki, czyszczenie i impregnacja skór</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Przygotowanie auta pod sprzedaż</span></li>
+            </ul>
+          </article>
+
+          <!-- Mechanika -->
+          <article class="bg-graphite border border-steel rounded-lg p-7 sm:p-9 border-t-4 border-t-amber-500">
+            <div class="flex items-center gap-4 mb-6">
+              <span class="w-14 h-14 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                <i data-lucide="wrench" class="w-7 h-7"></i>
+              </span>
+              <h3 class="font-display font-bold text-white text-3xl leading-none">Mechanika Pojazdowa &amp; Serwis</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Serwis olejowy i wymiana filtrów</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Naprawa układu hamulcowego (tarcze, klocki, zaciski)</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Naprawa zawieszenia i układu kierowniczego</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Diagnostyka komputerowa i kasowanie błędów</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i><span>Przeglądy przed zakupem auta</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DLACZEGO MY -->
+    <section id="dlaczego-my" class="py-20 md:py-28 bg-graphite border-y border-steel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight mb-14 max-w-2xl">Dlaczego kierowcy wracają do nas</h2>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="bg-ink border border-steel rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-amber-500 text-ink flex items-center justify-center mb-5">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Uczciwa wycena z góry</h3>
+            <p class="text-zinc-400 leading-relaxed">Podajemy koszt przed rozpoczęciem pracy. Jeśli w trakcie wyjdzie coś dodatkowego, najpierw dzwonimy do Ciebie.</p>
+          </div>
+          <div class="bg-ink border border-steel rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-amber-500 text-ink flex items-center justify-center mb-5">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Terminowość</h3>
+            <p class="text-zinc-400 leading-relaxed">Ustalamy konkretny termin odbioru i go dotrzymujemy. Gdy coś się przesuwa, dajemy znać od razu.</p>
+          </div>
+          <div class="bg-ink border border-steel rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-amber-500 text-ink flex items-center justify-center mb-5">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Kompleksowość 2 w 1</h3>
+            <p class="text-zinc-400 leading-relaxed">Serwis i detailing podczas jednej wizyty. Oszczędzasz czas i odbierasz auto sprawne oraz wyglądające jak nowe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAKIETY -->
+    <section id="pakiety" class="py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-14">
+          <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight">Popularne pakiety</h2>
+          <p class="mt-4 text-zinc-400 text-lg">Cenę dopasowujemy do modelu i stanu auta. Zadzwoń, a podamy wycenę przed rozpoczęciem prac.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <div class="bg-graphite border border-steel rounded-lg p-7 flex flex-col">
+            <span class="w-12 h-12 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="armchair" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl mb-3">Odświeżenie wnętrza</h3>
+            <ul class="space-y-2.5 text-zinc-300 mb-8 flex-1">
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Dokładne odkurzanie</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Pranie ekstrakcyjne tapicerki</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Czyszczenie i impregnacja skór</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Czyszczenie plastików i szyb</li>
+            </ul>
+            <a href="tel:+48729932560" class="inline-flex items-center justify-center gap-2 border border-zinc-600 hover:border-amber-500 hover:text-amber-400 text-white font-semibold px-5 py-3 rounded transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i> Zapytaj o termin
+            </a>
+          </div>
+
+          <div class="bg-graphite border-2 border-amber-500 rounded-lg p-7 flex flex-col relative md:-translate-y-3 shadow-xl shadow-amber-500/10">
+            <span class="absolute -top-3.5 left-7 bg-amber-500 text-ink text-xs font-bold px-3 py-1 rounded">Najczęściej wybierany</span>
+            <span class="w-12 h-12 rounded bg-amber-500 text-ink flex items-center justify-center mb-5">
+              <i data-lucide="car" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl mb-3">Serwis + mycie detailingowe</h3>
+            <ul class="space-y-2.5 text-zinc-300 mb-8 flex-1">
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Wymiana oleju i filtrów</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Kontrola hamulców i zawieszenia</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Diagnostyka komputerowa</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Mycie detailingowe na koniec</li>
+            </ul>
+            <a href="tel:+48729932560" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-ink font-bold px-5 py-3 rounded transition-colors">
+              <i data-lucide="phone-call" class="w-4 h-4"></i> Zarezerwuj wizytę
+            </a>
+          </div>
+
+          <div class="bg-graphite border border-steel rounded-lg p-7 flex flex-col">
+            <span class="w-12 h-12 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl mb-3">Ochrona lakieru</h3>
+            <ul class="space-y-2.5 text-zinc-300 mb-8 flex-1">
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Mycie i dekontaminacja lakieru</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Korekta lakieru (polerowanie)</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Wosk premium lub powłoka</li>
+              <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>Doradztwo w doborze zabezpieczenia</li>
+            </ul>
+            <a href="tel:+48729932560" class="inline-flex items-center justify-center gap-2 border border-zinc-600 hover:border-amber-500 hover:text-amber-400 text-white font-semibold px-5 py-3 rounded transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i> Zapytaj o wycenę
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="py-20 md:py-28 bg-graphite border-t border-steel">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight mb-14 max-w-2xl">Kontakt i dojazd</h2>
+
+        <div class="grid lg:grid-cols-5 gap-8">
+          <div class="lg:col-span-2 space-y-4">
+            <a href="tel:+48729932560" class="flex items-center gap-4 bg-ink border border-steel hover:border-amber-500 rounded-lg p-5 transition-colors">
+              <span class="w-12 h-12 rounded bg-amber-500 text-ink flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-zinc-400">Telefon</span>
+                <span class="block font-display font-bold text-white text-3xl leading-tight">729 932 560</span>
+              </span>
+            </a>
+
+            <div class="flex items-center gap-4 bg-ink border border-steel rounded-lg p-5">
+              <span class="w-12 h-12 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-zinc-400">Adres warsztatu</span>
+                <span class="block text-white font-semibold">ul. Gabriela Narutowicza<br>41-200 Sosnowiec</span>
+              </span>
+            </div>
+
+            <a href="https://www.facebook.com/search/top?q=ZROBIONE!%20-%20Autokosmetyka%20%26%20Mechanika" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-ink border border-steel hover:border-amber-500 rounded-lg p-5 transition-colors">
+              <span class="w-12 h-12 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="facebook" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-zinc-400">Facebook</span>
+                <span class="block text-white font-semibold">ZROBIONE! - Autokosmetyka &amp; Mechanika</span>
+              </span>
+            </a>
+
+            <a href="https://www.google.com/maps/dir/?api=1&destination=ul.+Gabriela+Narutowicza,+41-200+Sosnowiec" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-ink font-bold px-5 py-4 rounded transition-colors">
+              <i data-lucide="navigation" class="w-5 h-5"></i> Wyznacz trasę
+            </a>
+          </div>
+
+          <div class="lg:col-span-3 rounded-lg overflow-hidden border border-steel min-h-[320px] lg:min-h-full">
+            <iframe
+              title="Mapa dojazdu: ul. Gabriela Narutowicza, 41-200 Sosnowiec"
+              src="https://www.google.com/maps?q=ul.+Gabriela+Narutowicza,+41-200+Sosnowiec&output=embed"
+              class="w-full h-full min-h-[320px] lg:min-h-[420px] border-0"
+              style="filter: grayscale(.4) contrast(1.05);"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="bg-ink border-t border-steel py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+      <p>© 2026 ZROBIONE! – Autokosmetyka &amp; Mechanika, Sosnowiec</p>
+      <a href="tel:+48729932560" class="text-amber-400 hover:text-amber-300 font-semibold">729 932 560</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    // Ikony Lucide
+    if (window.lucide) { lucide.createIcons(); }
+
+    // Menu mobilne
+    (function () {
+      var btn = document.getElementById('menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      function toggle(open) {
+        menu.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      }
+      btn.addEventListener('click', function () {
+        toggle(menu.classList.contains('hidden'));
+      });
+      menu.querySelectorAll('.mobile-link').forEach(function (l) {
+        l.addEventListener('click', function () { toggle(false); });
+      });
+    })();
+  </script>
+</body>
+</html>
